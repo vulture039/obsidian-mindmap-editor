@@ -35,6 +35,9 @@ export default defineConfig(
         extraFileExtensions: ['.json'],
       },
     },
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
     plugins: {
       jsdoc,
     },

@@ -2595,7 +2595,7 @@ export class MindmapView extends ItemView {
     ): HTMLButtonElement => {
       const button = actions.createEl('button', {
         cls: 'mindmap-node-action',
-        attr: { type: 'button', 'aria-label': label, title: label },
+        attr: { type: 'button', 'aria-label': label },
       });
 
       setIcon(button, icon);
@@ -4693,7 +4693,12 @@ export class MindmapView extends ItemView {
     if (e.button !== 0 || e.pointerType === 'touch') {
       return;
     }
-    if (e.target instanceof HTMLElement && e.target.closest('.mindmap-node')) {
+    const win = this.scrollerEl.win as Window & typeof globalThis;
+
+    if (
+      e.target instanceof win.HTMLElement &&
+      e.target.closest('.mindmap-node')
+    ) {
       return;
     }
     this.selectOnly(null);

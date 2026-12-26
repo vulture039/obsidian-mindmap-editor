@@ -4693,7 +4693,8 @@ export class MindmapView extends ItemView {
     if (e.button !== 0 || e.pointerType === 'touch') {
       return;
     }
-    const win = this.scrollerEl.win as Window & typeof globalThis;
+    const win = this.scrollerEl.win as Window &
+      Pick<typeof window, 'HTMLElement'>;
 
     if (
       e.target instanceof win.HTMLElement &&

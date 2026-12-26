@@ -47,7 +47,7 @@ export function setupNodeDrag(
     if (e.button !== 0 || host.isEditing()) {
       return;
     }
-    const win = el.win as Window & typeof globalThis;
+    const win = el.win as Window & Pick<typeof window, 'HTMLInputElement'>;
 
     if (e.target instanceof win.HTMLInputElement) {
       return;

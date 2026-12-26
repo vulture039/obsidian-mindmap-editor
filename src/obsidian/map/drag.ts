@@ -47,7 +47,9 @@ export function setupNodeDrag(
     if (e.button !== 0 || host.isEditing()) {
       return;
     }
-    if (e.target instanceof HTMLInputElement) {
+    const win = el.win as Window & typeof globalThis;
+
+    if (e.target instanceof win.HTMLInputElement) {
       return;
     }
     e.stopPropagation();

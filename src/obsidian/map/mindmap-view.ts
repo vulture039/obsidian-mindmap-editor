@@ -2595,7 +2595,7 @@ export class MindmapView extends ItemView {
     ): HTMLButtonElement => {
       const button = actions.createEl('button', {
         cls: 'mindmap-node-action',
-        attr: { type: 'button', 'aria-label': label, title: label },
+        attr: { type: 'button', 'aria-label': label },
       });
 
       setIcon(button, icon);
